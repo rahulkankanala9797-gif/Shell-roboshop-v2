@@ -38,6 +38,7 @@ nodejs_setup(){
     dnf module enable nodejs:24 -y &>> $logs_file
     dnf install nodejs -y &>> $logs_file
     validate $? "Installing the nodejs"
+
     npm install &>> $logs_file
     validate $? "installing dependencies"
 }
@@ -78,6 +79,7 @@ java_setup(){
     echo $JAVA_HOME
     validate $? "Setting java home for maven"
 
+    cd /app
     mvn clean package &>> $logs_file
     validate $? "installing dependencies"
 
