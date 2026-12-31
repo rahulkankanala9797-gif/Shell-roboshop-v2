@@ -1,7 +1,5 @@
 #!/bin/bash
 
-#!/bin/bash
-
 app_name=payment
 source ./common.sh
 
