@@ -1,6 +1,6 @@
 #!/bin/bash
 
-app_name=user
+app_name=shipping
 source ./common.sh
 
 check_root
