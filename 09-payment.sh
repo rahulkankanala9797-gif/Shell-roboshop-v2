@@ -6,7 +6,7 @@ source ./common.sh
 check_root
 
 app_setup
-Python_setup_setup
+Python_setup
 systemd_setup
 
 restart

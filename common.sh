@@ -94,8 +94,7 @@ Python_setup(){
     validate $? "Creating virtual environment"
 
     /app/.venv/bin/pip install -r requirements.txt &>> $logs_file
-    validate $? "Install dependencies"
-    
+    validate $? "Install dependencies"   
 }
 
 
