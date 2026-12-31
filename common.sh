@@ -97,6 +97,20 @@ Python_setup(){
     validate $? "Install dependencies"   
 }
 
+nginx_setup(){
+    dnf module disable nginx -y &>> $logs_file
+    dnf module enable nginx:1.26 -y &>> $logs_file
+    dnf install nginx -y &>> $logs_file
+    validate $? "Installing nginx"
+
+    systemctl enable nginx &>> $logs_file
+    systemctl start nginx &>> $logs_file
+    validate $? "Enabled and start nginx"
+
+    nginx -t &>> $logs_file
+    validate $? ""
+    systemctl restart nginx &>> $logs_file
+}
 
 systemd_setup(){
     sed -i "s/Domain_Name/$domain_name/g" "$script_dir/$app_name.service" 
