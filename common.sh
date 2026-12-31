@@ -16,7 +16,9 @@ check_root(){
 }
 
 mkdir -p $logs_floder
-
+timestamp(){
+    date "+%F %T"
+}
 echo "$(timestamp) [INFO] === Script Started Execution ===" | tee -a $logs_file
 
 validate(){
@@ -30,5 +32,5 @@ validate(){
 
 total_time(){
     echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
-    echo "$(timestamp) [INFO] === Script Started Execution =======" | tee -a $logs_file
+    echo "$(timestamp) [INFO] === Script Ended Execution =======" | tee -a $logs_file
 }
