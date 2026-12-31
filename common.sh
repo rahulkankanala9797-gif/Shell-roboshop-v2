@@ -65,6 +65,40 @@ app_setup(){
    validate $? "unzipped $app_name"
 }
 
+java_setup(){
+    dnf module enable maven:3.9 -y &>> $logs_file
+    dnf install maven java-25-openjdk-devel -y &>> $logs_file
+    validate $? "Installing Java and Maven"
+
+    alternatives --set java "/usr/lib/jvm/java-25-openjdk/bin/java"
+    validate $? "Setting java 25 as defaylt java version"
+
+    echo "export JAVA_HOME=$(dirname $(dirname $(readlink -f /usr/bin/java)))" > /etc/profile.d/java.sh
+    source /etc/profile.d/java.sh
+    echo $JAVA_HOME
+    validate $? "Setting java home for maven"
+
+    mvn clean package &>> $logs_file
+    validate $? "installing dependencies"
+
+    mv target/shipping.jar shipping.jar
+    validate $? "Moving shipping.jar file"
+}
+
+Python_setup(){
+    dnf install python3.14 python3.14-pip -y &>> $logs_file
+    python3.14 --version &>> $logs_file
+    validate $? "Python Installed"
+
+    cd /app
+    python3.14 -m venv /app/.venv
+    validate $? "Creating virtual environment"
+
+    /app/.venv/bin/pip install -r requirements.txt
+    validate $? "Install dependencies"
+}
+
+
 systemd_setup(){
     sed -i "s/Domain_Name/$domain_name/g" "$script_dir/$app_name.service" 
     cp "$script_dir/$app_name.service" /etc/systemd/system/$app_name.service &>> $logs_file
