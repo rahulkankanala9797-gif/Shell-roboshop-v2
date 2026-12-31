@@ -1,7 +1,8 @@
 #!/bin/bash
 
 source ./common.sh
-
+script_dir=$(dirname "$(realpath "$0")" )
+domain_name="daws92ss.online"
 check_root
 
 dnf module disable nginx -y &>> $logs_file
