@@ -3,6 +3,7 @@
 user_id=$(id -u)
 logs_floder="/var/log/roboshop"
 logs_file="${logs_floder}/${0}.logs"
+script_dir=$(dirname "$(realpath "$0")" )
 R="\e[32m"
 G="\e[33m"
 Y="\e[34m"
