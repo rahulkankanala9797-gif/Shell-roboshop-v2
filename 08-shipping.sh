@@ -12,19 +12,16 @@ systemd_setup
 dnf install mysql -y &>> $logs_file
 validate $? "Installing mysql client"
 
-mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/app-user.sql &>> $logs_file
-validate $? "Creating shipping database user"
-
-mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 -e "use cities" &>> $logs_file
-if [ $? -ne 0 ]; then
-    mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/schema.sql &>> $logs_file
-    validate $? "Loading schema"
-
+count=$(mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 -N -B -e "SELECT COUNT(*) FROM cities.cities;" 2>> $logs_file)
+if [ -z "$count" ] || [ "$count" -eq 0 ]; then
     mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/master-data.sql &>> $logs_file
     validate $? "Loading master data"
 else
-    echo -e "$(timestamp) [INFO] Shipping data is already loaded...${Y}SKIPPING${N}" | tee -a $logs_file
+    echo -e "$(timestamp) [INFO] Master data already loaded.. ${Y}SKIPPING${N}" | tee -a $logs_file
 fi
+
+mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/app-user.sql &>> $logs_file
+validate $? "Creating app user"
 
 restart
 total_time
