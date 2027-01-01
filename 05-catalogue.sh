@@ -18,7 +18,7 @@ product_count=$(mongosh --host "mongodb.$domain_name" --quiet --eval 'db.getSibl
 validate $? "connecting to mongodb"
 
 if [ "$product_count" -ne 0 ]; then
-   mongosh --host "mongodb.$domain_name" </app/db/master-data.js"
+   mongosh --host "mongodb.$domain_name" </app/db/master-data.js
    validate $? "Loading products"
 else 
    echo -e "$(timestamp) [INFO] products are already loaded...${Y}SKIPPING${N}"
